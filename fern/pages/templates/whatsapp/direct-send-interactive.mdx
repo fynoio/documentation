@@ -1,0 +1,54 @@
+---
+title: 'Direct Send: Interactive'
+slug: 'whatsapp-direct-send-interactive'
+description: 'Send authentication and utility messages with clickable buttons on WhatsApp directly, without prior Meta approval.'
+og:title: 'Direct Send: Interactive | Fyno Documentation'
+og:description: 'Learn how to create a Direct Send: Interactive WhatsApp message in Fyno, an authentication or utility message with clickable buttons that needs no prior Meta approval.'
+image: https://images.fyno.io/brand/fyno-doc-preview.png
+---
+
+A **Direct Send: Interactive** message is an authentication or utility message with clickable buttons that can be sent directly, without prior Meta approval.
+
+![](/images/whatsapp_direct_send_interactive_message_type.png)
+
+The fields you see depend on the **Category** you pick.
+
+<Tabs>
+  <Tab title="Utility">
+    ![](/images/whatsapp_direct_send_interactive_utility.png)
+
+    - **Category**: Select **Utility**.
+    - **Sub Type**: Select the kind of buttons the message carries, for example **Quick replies**.
+    - **Header Type**: Select **NONE** for no header, or **TEXT** to add a header. If you select **TEXT**, enter the header in the **Title** field.
+    - **Body**: Enter the message text. Use the toolbar above the field for bold, italic, strikethrough and code formatting. Maximum length is 1024 characters.
+    - **Footer** (optional): Enter a short line shown at the bottom of the message. The same formatting toolbar is available.
+    - **Buttons**: Add the quick reply buttons people can tap.
+
+    ![](/images/whatsapp_direct_send_interactive_quick_reply_buttons.png)
+
+    For each **Quick Reply** button:
+
+    - **Button Title**: Enter the text shown on the button.
+    - **Button Payload (Optional)**: Enter data that will be captured on an incoming webhook when the button is clicked.
+
+    Click **ADD BUTTON** to add more buttons. You can add up to 3. Drag a button by its handle to change the order.
+
+    Select **Store the notification event payload so you can use it in incoming workflows** if you want to use the event data when someone replies.
+  </Tab>
+  <Tab title="Authentication">
+    ![](/images/whatsapp_direct_send_interactive_authentication.png)
+
+    - **Category**: Select **Authentication**.
+    - **Header Type**: Select **NONE** for no header, or **TEXT** to add a header. If you select **TEXT**, enter the header in the **Title** field.
+
+    ![](/images/whatsapp_direct_send_interactive_header_text.png)
+
+    - **Body**: Enter the message text. Use the toolbar above the field for bold, italic, strikethrough and code formatting. Maximum length is 1024 characters.
+    - **Footer** (optional): Enter a short line shown at the bottom of the message. The same formatting toolbar is available.
+    - **Buttons**: Set up the **Call To Action** button.
+      - **Button Title**: Enter the text shown on the button. Maximum length is 20 characters.
+      - **URL**: Enter the link the button opens.
+  </Tab>
+</Tabs>
+
+The preview on the right updates as you fill in the fields, so you can check how the message will look on WhatsApp.
