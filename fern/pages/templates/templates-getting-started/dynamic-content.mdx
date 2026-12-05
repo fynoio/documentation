@@ -59,6 +59,71 @@ When you add a placeholder in your content using `{{ }}` and open the placeholde
 To shorten and track URLs in your placeholders, click **Configure** on the **Shorten and track URLs with Fyno Shorty** banner. See [Fyno Shorty](./url-shortener).
 </Info>
 
+### Auto-fill sample values with Fyno AI
+
+You don't have to type every sample value yourself. Fyno AI finds the placeholders in your content and fills in a sample value for each one that's empty. Values you've already entered stay as they are.
+
+You can auto-fill sample values in two places: in the placeholder editor, or when you send a test.
+
+<Tabs>
+<Tab title="Placeholder editor">
+
+<Steps>
+<Step title="Open the placeholder editor">
+
+Click **+** or **Add** next to **Placeholders** in the left panel.
+
+</Step>
+<Step title="Auto-fill the values">
+
+On the **Auto-fill detected placeholders and empty sample values with Fyno AI** banner, click **Auto-Fill**.
+
+![](/images/dyncontent-v2-placeholders-autofill.png)
+
+Fyno AI adds the placeholders it finds in your content, with a sample value for each.
+
+![](/images/dyncontent-v2-placeholders-autofilled.png)
+
+</Step>
+<Step title="Check and save">
+
+Review the values, change any you want, and click **Done**.
+
+</Step>
+</Steps>
+
+</Tab>
+<Tab title="Test send">
+
+<Steps>
+<Step title="Auto-fill the values">
+
+In the test pop-up, click **Yes** on the **Auto-fill empty placeholders** banner.
+
+![](/images/dyncontent-v2-test-autofill.png)
+
+</Step>
+<Step title="Check the values">
+
+The banner changes to **Sample values have been filled**. Click **View** to see the values Fyno AI added.
+
+![](/images/dyncontent-v2-test-autofill-filled.png)
+
+</Step>
+<Step title="Send the test">
+
+Enter the recipient, select the integration, and click **Run Test**.
+
+</Step>
+</Steps>
+
+</Tab>
+</Tabs>
+
+<Note>
+Like the values you enter yourself, auto-filled sample values are only used for the preview and for test sends. Your real notifications use the `data` payload you send.
+</Note>
+
 ## Handlebars
 
 Handlebars is a JavaScript library for creating dynamic templates. Handlebars in Fyno support conditional operations, loops, date and time formatting, partial searches and custom helpers.
