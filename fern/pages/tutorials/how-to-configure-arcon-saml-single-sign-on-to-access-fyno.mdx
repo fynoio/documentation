@@ -45,9 +45,9 @@ These settings define where Arcon sends SAML assertions and how Fyno validates t
 
 | Setting | Value | Description |
 |--------|------|-------------|
-| Application URL / ACS URL | `https://… saml/acs/fyno-esaf` | Endpoint where ARCON sends SAML responses after authentication. |
-| Recipient URL | `https://… saml/acs/fyno-esaf` | Intended recipient of the SAML assertion. |
-| Destination URL | `https://… saml/acs/fyno-esaf` | Destination attribute in the SAML response. |
+| Application URL / ACS URL | `https://… saml/acs/fyno-<org_name>` | Endpoint where ARCON sends SAML responses after authentication. |
+| Recipient URL | `https://… saml/acs/fyno-<org_name>` | Intended recipient of the SAML assertion. |
+| Destination URL | `https://… saml/acs/fyno-<org_name>` | Destination attribute in the SAML response. |
 | Audience URL | `https://… saml/metadata` | Identifies Fyno as the Service Provider. |
 
 > You can obtain the ACS URL from the SAML/SSO configuration section in the Fyno platform.
