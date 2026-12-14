@@ -1,0 +1,404 @@
+---
+title: 'React Native SDK'
+slug: 'totp-react-native-sdk'
+description: 'Integrate secure Time-based One-Time Password (TOTP) capabilities into your React Native applications. Manage tenant enrollments, configurable algorithms, digits and periods, and secure tenant removal on iOS and Android.'
+og:title: 'TOTP React Native SDK | Fyno Documentation'
+og:description: 'Integrate secure Time-based One-Time Password (TOTP) capabilities into your React Native applications. Manage tenant enrollments, configurable algorithms, digits and periods, and secure tenant removal on iOS and Android.'
+image: https://images.fyno.io/brand/fyno-doc-preview.png
+---
+
+The Fyno TOTP (Time-based One-Time Password) SDK for React Native provides secure TOTP generation and tenant management for iOS and Android apps. It handles tenant enrollment, TOTP generation with configurable algorithms and parameters, and secure tenant removal. TOTP is used as part of multi-factor authentication (MFA): each OTP is derived from a shared secret and the current time, and is valid only for a short duration, which reduces the risk of replay attacks and unauthorized access. Refer to [Fyno TOTP](https://fyno.io/docs/verification) for more information.
+
+**Package Name:** `@fyno/react-native-totp`
+
+> **Platforms:** iOS and Android  
+> **Language:** JavaScript / TypeScript
+
+## Table of Contents
+
+1. [Installation](#installation)
+2. [Core Components](#core-components)
+3. [API Reference](#api-reference)
+4. [Usage Examples](#usage-examples)
+5. [Data Models](#data-models)
+6. [Error Handling](#error-handling)
+7. [Security Considerations](#security-considerations)
+
+## Installation
+
+### npm
+
+```sh
+npm install @fyno/react-native-totp
+```
+
+### Yarn
+
+```sh
+yarn add @fyno/react-native-totp
+```
+
+### iOS
+
+Install the native dependencies after adding the package:
+
+```sh
+cd ios && pod install
+```
+
+## Core Components
+
+### Module Functions
+
+The SDK exposes a set of functions that you import directly from the package. All operations are scoped to a tenant, identified by a `tenantId`.
+
+```js
+import {
+  initFynoConfig,
+  registerTenant,
+  setConfig,
+  getTotp,
+  deleteTenant,
+} from '@fyno/react-native-totp';
+```
+
+**Responsibilities:**
+
+- SDK initialization
+- Tenant registration and removal
+- TOTP configuration per tenant
+- TOTP generation
+
+## API Reference
+
+### initFynoConfig()
+
+Initializes the SDK with workspace and user identifiers. This must be called before using any other method.
+
+**Signature:**
+```js
+initFynoConfig(wsid, distinctId)
+```
+
+**Parameters:**
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| `wsid` | string | Workspace ID for the application |
+| `distinctId` | string | Unique identifier for the current user/session |
+
+**Example:**
+```js
+initFynoConfig('workspace_123', 'user_456');
+```
+
+### registerTenant()
+
+Registers a tenant for TOTP generation and stores the TOTP secret.
+
+**Signature:**
+```js
+registerTenant(tenantId, tenantName, totpToken)
+```
+
+**Parameters:**
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| `tenantId` | string | Unique identifier for the tenant |
+| `tenantName` | string | Human-readable name for the tenant |
+| `totpToken` | string | TOTP secret token received from the Fyno register endpoint |
+
+**Notes:**
+- Obtain the `totpToken` from the following API endpoint:
+  ```
+  /${wsid}/totp/${tenantId}/register
+  ```
+- Ensure the token is transmitted securely and stored safely, as it is used to generate OTPs.
+
+**Example:**
+```js
+registerTenant('tenant_001', 'My App Account', totpToken);
+```
+
+### setConfig()
+
+Sets the TOTP configuration for a registered tenant.
+
+**Signature:**
+```js
+setConfig(tenantId, {
+  digits,
+  period,
+  algorithm,
+})
+```
+
+**Parameters:**
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| `tenantId` | string | Unique identifier for the tenant |
+| `config` | [TotpConfig](#totpconfig) | Configuration object with TOTP parameters |
+
+**Notes:**
+- Tenant must be registered before setting config
+- Allowed values for each field are listed under [TotpConfig](#totpconfig)
+
+**Example:**
+```js
+setConfig('tenant_001', {
+  digits: 6,
+  period: 30,
+  algorithm: 'SHA1',
+});
+```
+
+### getTotp()
+
+Generates the current TOTP for the given tenant.
+
+**Signature:**
+```js
+getTotp(tenantId)
+```
+
+**Parameters:**
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| `tenantId` | string | Unique identifier for the tenant |
+
+**Notes:**
+- Returns a time-based OTP valid for the configured period
+- Use the OTP before it expires
+- OTP reuse is prohibited
+
+**Example:**
+```js
+const otp = await getTotp('tenant_001');
+console.log('OTP:', otp);
+```
+
+### deleteTenant()
+
+Removes a tenant and its associated TOTP configuration.
+
+**Signature:**
+```js
+deleteTenant(tenantId)
+```
+
+**Parameters:**
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| `tenantId` | string | Unique identifier for the tenant to delete |
+
+**Notes:**
+- This action is irreversible
+- All stored secrets and configurations for the tenant are deleted
+
+**Example:**
+```js
+deleteTenant('tenant_001');
+```
+
+## Usage Examples
+
+### Complete Integration Flow
+
+```js
+import React, { useEffect, useState } from 'react';
+import { Text, View } from 'react-native';
+import {
+  initFynoConfig,
+  registerTenant,
+  setConfig,
+  getTotp,
+  deleteTenant,
+} from '@fyno/react-native-totp';
+
+const TENANT_ID = 'tenant_001';
+
+export default function TotpSetupScreen({ totpToken }) {
+  const [otp, setOtp] = useState(null);
+
+  useEffect(() => {
+    async function setup() {
+      try {
+        // 1. Initialize SDK
+        await initFynoConfig('workspace_id', 'user_id');
+
+        // 2. Register the tenant with the token received from Fyno
+        await registerTenant(TENANT_ID, 'Primary Account', totpToken);
+
+        // 3. Configure TOTP parameters
+        await setConfig(TENANT_ID, {
+          digits: 6,
+          period: 30,
+          algorithm: 'SHA1',
+        });
+
+        // 4. Generate the first OTP
+        setOtp(await getTotp(TENANT_ID));
+      } catch (error) {
+        console.error('TOTP setup failed', error);
+      }
+    }
+
+    setup();
+  }, [totpToken]);
+
+  return (
+    <View>
+      <Text>{otp}</Text>
+    </View>
+  );
+}
+
+export async function revokeAccount() {
+  try {
+    await deleteTenant(TENANT_ID);
+  } catch (error) {
+    console.error('Revocation failed', error);
+  }
+}
+```
+
+### Periodic OTP Refresh
+
+```js
+import { useEffect, useState } from 'react';
+import { getTotp } from '@fyno/react-native-totp';
+
+export function useTotp(tenantId) {
+  const [otp, setOtp] = useState(null);
+
+  useEffect(() => {
+    let active = true;
+
+    const refresh = async () => {
+      try {
+        const code = await getTotp(tenantId);
+        if (active) setOtp(code);
+      } catch (error) {
+        console.error('Failed to get OTP', error);
+      }
+    };
+
+    refresh();
+    const interval = setInterval(refresh, 1000); // 1 second
+
+    return () => {
+      active = false;
+      clearInterval(interval);
+    };
+  }, [tenantId]);
+
+  return otp;
+}
+```
+
+## Data Models
+
+### TotpConfig
+
+Configuration object for TOTP generation parameters, passed to `setConfig()`.
+
+```ts
+type TotpConfig = {
+  digits: number;      // Number of digits in OTP (6-9)
+  period: number;      // Time validity of each OTP, in seconds
+  algorithm: string;   // Hash algorithm (SHA1, SHA256, SHA512)
+};
+```
+
+**Field Descriptions:**
+
+| Field | Type | Allowed Values | Description |
+|-------|------|----------------|-------------|
+| `digits` | number | 6-9 | Length of generated OTP code |
+| `period` | number | 15, 30, 45, 60, 120, 180, 240, 300 | Time window for OTP validity (seconds) |
+| `algorithm` | string | `SHA1`, `SHA256`, `SHA512` | HMAC algorithm for OTP generation |
+
+**Common Configurations:**
+
+```js
+// Standard Google Authenticator style
+const standard = {
+  digits: 6,
+  period: 30,
+  algorithm: 'SHA1',
+};
+
+// Enhanced security with SHA256
+const enhanced = {
+  digits: 8,
+  period: 30,
+  algorithm: 'SHA256',
+};
+
+// Custom period (60 seconds)
+const custom = {
+  digits: 6,
+  period: 60,
+  algorithm: 'SHA1',
+};
+```
+
+## Error Handling
+
+Wrap SDK calls in `try/catch` when using `await`, or attach a `.catch()` handler, and handle failures as appropriate for your app.
+
+**Common causes of failure:**
+
+| Cause | Handling |
+|-------|----------|
+| SDK not initialized | Call `initFynoConfig()` before any other method |
+| Tenant not registered | Call `registerTenant()` before `setConfig()` or `getTotp()` |
+| Invalid or malformed `totpToken` | Fetch a fresh token from the register endpoint and register again |
+| Unsupported `digits`, `period` or `algorithm` value | Use one of the [allowed values](#totpconfig) |
+
+### Proper Error Handling Pattern
+
+```js
+try {
+  const otp = await getTotp(tenantId);
+  displayOtp(otp);
+} catch (error) {
+  console.error(`Failed to get OTP: ${error.message}`);
+  // Prompt the user to re-enroll if the tenant can no longer generate codes
+}
+```
+
+## Security Considerations
+
+### Token Handling
+
+- The `totpToken` is the shared secret used to generate OTPs; transmit it over HTTPS only
+- Do not log or share the `totpToken` or generated OTPs in production code
+- Fetch the token from the register endpoint (`/${wsid}/totp/${tenantId}/register`) at enrollment time and avoid persisting it in your own storage
+
+### Best Practices
+
+1. **Call `initFynoConfig()` first**, before any other method
+2. **Use each OTP before it expires**, and never reuse an OTP
+3. **Use only the allowed values** for `digits`, `period` and `algorithm`
+4. **Implement timeout logic** for OTP input validation
+5. **Remember that `deleteTenant()` is irreversible**; confirm with the user before calling it
+6. **Regularly audit** tenant revocations and enrollments
+7. **Test on both iOS and Android**, on physical devices and emulators/simulators
+
+## Changelog
+
+### Version 1.0.0
+- Initial React Native TOTP release
+- Tenant registration and deletion
+- Configurable digits, period and algorithm (SHA1, SHA256, SHA512)
+- TOTP generation
+
+## Support & Documentation
+
+For additional support, refer to:
+- [Fyno TOTP](https://fyno.io/docs/verification)
+- TOTP RFC 6238 specification
+- Fyno SDK integration guides
+
+> **Package:** `@fyno/react-native-totp`  
+> **SDK Version:** 1.0.0
