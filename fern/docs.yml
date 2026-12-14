@@ -659,6 +659,8 @@ navigation:
             path: "pages/sdks/totp/swift-sdk.mdx"
           - page: "TOTP Kotlin SDK"
             path: "pages/sdks/totp/kotlin-sdk.mdx"
+          - page: "TOTP React Native SDK"
+            path: "pages/sdks/totp/react-native-sdk.mdx"
   - tab: fyno-connect
     layout:
       - section: "Getting Started"
