@@ -1,7 +1,7 @@
 ---
 title: 'Reusable Components'
 slug: 'components'
-description: 'Create and manage reusable email and PDF components such as headers, footers, banners, social blocks, and attachments to standardize content across templates.'
+description: 'Create and manage reusable email, PDF, and image components such as headers, footers, banners, social blocks, images, and attachments to standardize content across templates.'
 og:title: 'Reusable Components | Fyno Documentation'
 og:description: 'Learn how to create reusable components in Fyno, including email content blocks and PDF attachments, and use them across Email, WhatsApp, and SMS templates to improve consistency and efficiency.'
 image: https://images.fyno.io/brand/fyno-doc-preview.png
@@ -11,68 +11,177 @@ The Components feature allows you to build modular, reusable elements such as he
 
 By creating these components once, you can easily add them into any email you create, saving time and effort.
 
-## How to create a component (except PDF)
+## Component types
+
+We support 7 types of components:
+
+| Type | What it is for |
+| --- | --- |
+| **Header** | The top part of an email, such as your brand logo. |
+| **Footer** | The bottom part of an email. |
+| **Banner** | A banner block inside an email. |
+| **Socials** | Social media icons, such as Twitter, LinkedIn, and Facebook. |
+| **Paragraph** | A block of text you want to reuse. |
+| **PDF** | A PDF file you can attach or send in Email, WhatsApp, and SMS templates. |
+| **Image** | An image, such as an offer banner or a coupon card, that you design with code. |
+
+## How to create a component
+
+The first steps are the same for every type.
 
 <Steps>
   <Step>In the left navigation, expand **Templates**.</Step>
-  <Step>Click **Components**. It opens up the Components page.</Step>
-  <Step>Click 'Create'. You will see a popup as shown below ![](/images/component_create.png)</Step>
-  <Step>Give a unique name for your component and choose a component type. In this example, I am creating a Header component called 'On-Boarding'</Step>
+  <Step>Click **Components**. It opens the Components page.</Step>
   <Step>
-    We support 6 different type of components now.
-    <ul>
-      <li>Header</li>
-      <li>Footer</li>
-      <li>Banner</li>
-      <li>Socials (Any social media icons like Twitter, LinkedIn, FB etc)</li>
-      <li>Paragraph</li>
-      <li>PDF</li>
-    </ul>
+    Click **Create**. The **Create Component** pop-up appears.
+
+    ![](/images/create-component-frame.png)
   </Step>
-  <Step>Once you click 'Submit', it opens the Email editor options. You can choose either 'Stripo' or 'HTML Editor'.</Step>
-  <Step>To create a Header, you can drag & drop Image block into the editor and brand logo.</Step>
-  <Step>The header will look as shown below. ![](/images/component_myntra_header.png)</Step>
-  <Step>Click 'Save' to create a test version of the component or click 'Go live' to create a live version.</Step>
-  <Step>Once a component is successfully created, you can access it in Components page. ![](/images/component_created.png)</Step>
+  <Step>Enter a unique **Name** for your component and choose a **Type**.</Step>
+  <Step>Optionally, add the component to a group in **Add To Group** and enter a **Description**. Groups help you keep your components organised.</Step>
+  <Step>Click **Submit**.</Step>
 </Steps>
 
-## How to use a Header Component in Email template
+What happens next depends on the type you chose. Each type is explained in the tabs below.
 
-For example, to add a Header in email editor, you need to follow the below steps.
+<Tabs>
+<Tab title="Header">
+
+#### Create a Header component
+
+In this example, we create a Header component called 'On-Boarding'.
 
 <Steps>
-  <Step>Drag and drop a structure into the email editor. Since its Header, make sure the block is at the top of the editor. ![](/images/component_new_email.png)</Step>
-  <Step>Drag and drop a text block into the email editor</Step>
-  <Step>In the text block, copy the component you have created from the Components section below the placeholders. ![](/images/component_list.png)</Step>
-  <Step>Paste the component in the text block you have added as shown below. ![](/images/component_header_added.png)</Step>
-  <Step>You can click Preview to see how the Header looks.</Step>
-  <Step>Similarly you can add any components like Footer, Socials, Banner, Paragraphs etc.</Step>
-  <Step>You can also use our Handlebars to add components based on any condition. For example, if you want to add a Header based on a brand name (as every brand will have its own logo), then you can add a condition to check brand name and add Header based on that.</Step>
-  <Step>In the below example, if the brand equals Myntra, it will add the Header , 'On-Boarding' otherwise it will add the default Fyno Header. ![](/images/components_with_handlebar.png)</Step>
+  <Step>After you click **Submit**, the Email editor options open. Choose either **Stripo** or **HTML Editor**.</Step>
+  <Step>To create a Header, drag and drop an Image block into the editor and add your brand logo.</Step>
+  <Step>
+    The header will look as shown below.
+
+    ![](/images/component_myntra_header.png)
+  </Step>
+  <Step>Click **Save** to create a test version of the component or click **Go Live** to create a live version.</Step>
+  <Step>
+    Once the component is created, you can find it on the Components page.
+
+    ![](/images/component_created.png)
+  </Step>
 </Steps>
 
-## How to create a PDF component
+#### Use a Header component in an Email template
+
+<Steps>
+  <Step>
+    Drag and drop a structure into the email editor. Since it is a Header, make sure the block is at the top of the editor.
+
+    ![](/images/component_new_email.png)
+  </Step>
+  <Step>Drag and drop a text block into the email editor.</Step>
+  <Step>
+    Copy the component you created from the Components section below the placeholders.
+
+    ![](/images/component_list.png)
+  </Step>
+  <Step>
+    Paste the component in the text block you added, as shown below.
+
+    ![](/images/component_header_added.png)
+  </Step>
+  <Step>Click **Preview** to see how the Header looks.</Step>
+</Steps>
+
+#### Add a Header based on a condition
+
+You can use Handlebars to add a component only when a condition is met. For example, every brand has its own logo, so you can check the brand name and add the matching Header.
+
+In the example below, if the brand equals Myntra, the 'On-Boarding' Header is added. Otherwise, the default Fyno Header is added.
+
+![](/images/components_with_handlebar.png)
+
+</Tab>
+<Tab title="Footer">
+
+#### Create a Footer component
+
+<Steps>
+  <Step>After you click **Submit**, the Email editor options open. Choose either **Stripo** or **HTML Editor**.</Step>
+  <Step>Design your footer in the editor.</Step>
+  <Step>Click **Save** to create a test version of the component or click **Go Live** to create a live version.</Step>
+  <Step>Once the component is created, you can find it on the Components page.</Step>
+</Steps>
+
+#### Use a Footer component in an Email template
+
+Follow the same steps as for a [Header](#use-a-header-component-in-an-email-template), but place the block at the bottom of the email editor.
+
+You can also use Handlebars to add a Footer based on a condition, in the same way as a [Header](#add-a-header-based-on-a-condition).
+
+</Tab>
+<Tab title="Banner">
+
+#### Create a Banner component
+
+<Steps>
+  <Step>After you click **Submit**, the Email editor options open. Choose either **Stripo** or **HTML Editor**.</Step>
+  <Step>Design your banner in the editor. For example, drag and drop an Image block and add your banner image.</Step>
+  <Step>Click **Save** to create a test version of the component or click **Go Live** to create a live version.</Step>
+  <Step>Once the component is created, you can find it on the Components page.</Step>
+</Steps>
+
+#### Use a Banner component in an Email template
+
+Follow the same steps as for a [Header](#use-a-header-component-in-an-email-template), and place the block where you want the banner to appear.
+
+You can also use Handlebars to add a Banner based on a condition, in the same way as a [Header](#add-a-header-based-on-a-condition).
+
+</Tab>
+<Tab title="Socials">
+
+#### Create a Socials component
+
+<Steps>
+  <Step>After you click **Submit**, the Email editor options open. Choose either **Stripo** or **HTML Editor**.</Step>
+  <Step>Add the social media icons you need, such as Twitter, LinkedIn, and Facebook, with links to your pages.</Step>
+  <Step>Click **Save** to create a test version of the component or click **Go Live** to create a live version.</Step>
+  <Step>Once the component is created, you can find it on the Components page.</Step>
+</Steps>
+
+#### Use a Socials component in an Email template
+
+Follow the same steps as for a [Header](#use-a-header-component-in-an-email-template), and place the block where you want the icons to appear.
+
+You can also use Handlebars to add a Socials component based on a condition, in the same way as a [Header](#add-a-header-based-on-a-condition).
+
+</Tab>
+<Tab title="Paragraph">
+
+#### Create a Paragraph component
+
+<Steps>
+  <Step>After you click **Submit**, the Email editor options open. Choose either **Stripo** or **HTML Editor**.</Step>
+  <Step>Write the text you want to reuse.</Step>
+  <Step>Click **Save** to create a test version of the component or click **Go Live** to create a live version.</Step>
+  <Step>Once the component is created, you can find it on the Components page.</Step>
+</Steps>
+
+#### Use a Paragraph component in an Email template
+
+Follow the same steps as for a [Header](#use-a-header-component-in-an-email-template), and place the block where you want the text to appear.
+
+You can also use Handlebars to add a Paragraph based on a condition, in the same way as a [Header](#add-a-header-based-on-a-condition).
+
+</Tab>
+<Tab title="PDF">
+
+#### Create a PDF component
 
 <Note>The **Typst Editor** is the recommended option for creating new PDF components, because it creates PDFs faster than the other editors. Choose the **HTML Editor** only if you already have an existing HTML template that you want to reuse.</Note>
 
-<Steps>
-  <Step>Click **Components** to open the Components page.</Step>
-  <Step>
-    Click **Create**. A pop-up appears as shown below.
+After you click **Submit**, choose an editor: **Typst Editor**, **No-Code PDF Editor** or **HTML Editor**. Each editor is explained in the tabs below.
 
-    ![](/images/component_pdf_create.png)
-  </Step>
-  <Step>Enter a unique name for your component and select **PDF** as the component type.</Step>
-  <Step>
-    Click **Submit**, then choose an editor: **Typst Editor**, **No-Code PDF Editor** or **HTML Editor**. Each editor is explained in the tabs below.
-
-    ![](/images/choose_an_editor_to_create_your_pdf.png)
-  </Step>
-</Steps>
+![](/images/choose_an_editor_to_create_your_pdf.png)
 
 <Tabs>
 <Tab title="Typst Editor">
-
 
 Typst is a simple markup language for creating documents. You write plain text with short commands for headings, tables, images, and styling, and Typst turns it into a PDF. It creates PDFs faster than the other editors, which is why it is the recommended option.
 
@@ -82,7 +191,7 @@ The example below picks the Typst Editor, writes a simple order invoice, and sav
 
 ![Create a PDF with the Typst Editor](/images/typst-create-pdf.gif)
 
-#### Editor layout
+##### Editor layout
 
 The editor has three parts:
 
@@ -96,7 +205,7 @@ Click the icons on the left to move between the panels. The example below sets a
 
 ![Typst Editor left panel](/images/typst-left-panel.gif)
 
-#### Starter code
+##### Starter code
 
 Every new Typst PDF opens with a small starter template:
 
@@ -119,7 +228,7 @@ Every new Typst PDF opens with a small starter template:
 | `#set text(size: 10pt)` | Sets the default text size. |
 | `= Hello #data.at("name", default: "there")` | Adds a heading. It shows the value of `name`, or "there" if no value is sent. |
 
-#### Settings
+##### Settings
 
 Click the gear icon in the left panel to open **Settings**.
 
@@ -133,7 +242,7 @@ Click the gear icon in the left panel to open **Settings**.
 
 The page size and margins are set in your Typst code, not in **Settings**.
 
-#### Variables
+##### Variables
 
 Click the `{ }` icon in the left panel to open **Variables**. Use the **Search** box to find a variable quickly.
 
@@ -158,7 +267,7 @@ Hello #data.at("name", default: "there")
 
 ![System Variables](/images/typst-system-variables.png)
 
-#### Assets
+##### Assets
 
 Click the image icon in the left panel to open **Assets**. This is where you upload images such as your logo.
 
@@ -172,23 +281,23 @@ Click the image icon in the left panel to open **Assets**. This is where you upl
 #image("assets/logo.png")
 ```
 
-#### Outline
+##### Outline
 
 Click the outline icon in the left panel to open **Outline**. It lists the main parts of your code, such as variables and headings, with their line numbers. Use **Filter outline** to narrow the list.
 
 ![Outline](/images/typst-outline.png)
 
-#### Errors
+##### Errors
 
 Click the error icon in the left panel to open **Errors**. If something in your code cannot be compiled, the problem is listed here. Click **Fix with AI** to let Fyno AI correct the code for you. When everything is fine, you see **No errors on compilation**.
 
 ![Errors](/images/typst-errors.png)
 
-#### Formatting toolbar
+##### Formatting toolbar
 
 The toolbar above the code editor adds common Typst formatting for you, so you do not have to type it by hand. It includes undo and redo, bold, italic, underline, headings, bulleted and numbered lists, math, code, links, and comments.
 
-#### Generate with AI
+##### Generate with AI
 
 Click **Generate with AI** at the bottom of the code editor to let Fyno AI write or change the Typst code for you.
 
@@ -214,7 +323,7 @@ The example below uses **Create Typst with AI** to build the order invoice from 
 
 ![Edit with Fyno AI](/images/typst-edit-with-ai.png)
 
-#### Preview
+##### Preview
 
 The preview on the right shows the number of pages and the PDF itself. Use the zoom list to change the preview size. Choose **Fit**, or a value from **25%** to **200%**.
 
@@ -287,74 +396,218 @@ Click **Save and Preview PDF** to generate and review the PDF.
 </Tab>
 </Tabs>
 
-Once your PDF is ready:
+#### Save the PDF component
 
 <Steps>
   <Step>Click **Save** to create a test version of the component or **Go Live** to publish the live version.</Step>
-
   <Step>
-    Once the PDF component is created successfully, it appears on the **Components** page and can be reused in Email, WhatsApp, and SMS templates.
+    Once the PDF component is created, it appears on the **Components** page and can be reused in Email, WhatsApp, and SMS templates.
+
     ![](/images/components.png)
   </Step>
 </Steps>
 
-## How to use a PDF Component in Email template
-
-For example, to add a PDF component in email editor, you need to follow the below steps.
+#### Use a PDF component in an Email template
 
 <Steps>
-  <Step>Click the attachment icon which will show the options as shown below ![](/images/email_template_add_component.png)</Step>
-  <Step>Click 'Select from component' option.</Step>
-  <Step>Select a pdf component from the dropdown.You can add more pdf files by clicking 'Add files'. ![](/images/pdf_add_component.png)</Step>
-  <Step>You can override the filename by selecting the checkbox. Enter a filename manually or add a placeholder. ![](/images/pdf_component_override_filename.png) </Step>
-  <Step>Once you have added all the attachments, you will see it as shown below in Email editor. ![](/images/pdf_component_attachment.png) </Step>
+  <Step>
+    Click the attachment icon. The options appear as shown below.
+
+    ![](/images/email_template_add_component.png)
+  </Step>
+  <Step>Click **Select from component**.</Step>
+  <Step>
+    Select a PDF component from the dropdown. You can add more PDF files by clicking **Add files**.
+
+    ![](/images/pdf_add_component.png)
+  </Step>
+  <Step>
+    To change the file name, select the checkbox. Enter a file name manually or add a placeholder.
+
+    ![](/images/pdf_component_override_filename.png)
+  </Step>
+  <Step>
+    Once you have added all the attachments, they appear in the Email editor as shown below.
+
+    ![](/images/pdf_component_attachment.png)
+  </Step>
 </Steps>
 
-## How to use a PDF Component in WhatsApp template
+#### Use a PDF component in a WhatsApp template
 
-You can use a PDF Component in WhatsApp template in 2 ways
-- as a Document file in the Header
+You can use a PDF component in a WhatsApp template in 2 ways:
+
+- as a document file in the Header
 - as part of the website CTA button
 
-### How to use a PDF Component as Header in WhatsApp template
+**As a document file in the Header**
 
-- From left nav, go to a WhatsApp template (**Templates**).
-- Copy the component you want to add from the Components section in the navigation. 
-- Paste the value in the Header textbox. It will be added as `{{Component '<Component_name>'}}`
-- The added component will look as shown below. ![](/images/whatsapp_header_pdf.png)
+1. From the left navigation, go to a WhatsApp template (**Templates**).
+2. Copy the component you want to add from the Components section in the navigation.
+3. Paste the value in the Header textbox. It is added as `{{Component '<Component_name>'}}`.
 
-### How to use a PDF Component as part of website CTA button
+The added component looks as shown below.
 
-Things to be done in the Meta Template 
+![](/images/whatsapp_header_pdf.png)
 
-- In the Meta template, make sure to add a website button 
-- Enable Dynamic URL toggle.
-- Enable Track URL check box.
+**As part of the website CTA button**
 
-Things to be done in the template on the **Templates** page 
+In the Meta template:
 
-- From left nav, go to a WhatsApp template (**Templates**).
-- Copy the component you want to add from the Components section in the navigation. 
-- Paste the value in the button textbox. It will be added as `{{Component '<Component_name>'}}`
-- The added component will look as shown below. ![](/images/whatsapp_button_pdf.png)
+1. Add a website button.
+2. Turn on the Dynamic URL toggle.
+3. Select the Track URL checkbox.
 
-### How to use a PDF Component in SMS template
+In the template on the **Templates** page:
 
-- From left nav, go to an SMS template (**Templates**).
-- Copy the component you want to add from the Components section in the navigation. 
-- Paste the value in any of the placeholders. It will be added as `{{Component '<Component_name>'}}` as shown below. ![](/images/pdf_component_sms.png)
-- Fyno will automatically shorten the URL of the PDF component added and send it in SMS. 
+1. From the left navigation, go to a WhatsApp template (**Templates**).
+2. Copy the component you want to add from the Components section in the navigation.
+3. Paste the value in the button textbox. It is added as `{{Component '<Component_name>'}}`.
 
-### How to copy components to another workspace
+The added component looks as shown below.
+
+![](/images/whatsapp_button_pdf.png)
+
+#### Use a PDF component in an SMS template
+
+1. From the left navigation, go to an SMS template (**Templates**).
+2. Copy the component you want to add from the Components section in the navigation.
+3. Paste the value in any of the placeholders. It is added as `{{Component '<Component_name>'}}`, as shown below.
+
+![](/images/pdf_component_sms.png)
+
+Fyno automatically shortens the link to the PDF and sends it in the SMS.
+
+</Tab>
+<Tab title="Image">
+
+#### Create an Image component
+
+An Image component lets you design an image, such as an offer banner or a coupon card, with Typst code. You can add dynamic data through placeholders, so each user can get their own version of the image, with their name, discount, or coupon code on it.
+
+After you click **Submit**, the Image editor opens. It works like the PDF Typst Editor. You write Typst code in the middle, and the preview on the right shows the image as it will look.
+
+The size of the image is set in your code with `#set page`. In the example below, the image is 600 by 315 points with no margin.
+
+![Image editor](/images/image_component_editor.png)
+
+```typst
+#let data = json("data.json")
+
+#set page(
+  width: 600pt,
+  height: 315pt,
+  margin: 0pt,
+  fill: gradient.linear(rgb("#2D1E6B"), rgb("#6241E8"), angle: 30deg),
+)
+#set text(font: ("Noto Sans", "Liberation Sans"), fill: white)
+
+#pad(x: 40pt, top: 60pt)[
+  #text(size: 16pt)[Hi #data.at("name", default: "there"),]
+  #v(4pt)
+  #text(size: 44pt, weight: "bold")[#data.at("discount", default: "20")% off]
+  #v(2pt)
+  #text(size: 14pt)[on your next #data.at("product", default: "order")]
+]
+```
+
+The left panel has five parts: **Settings**, **Variables**, **Assets**, **Outline**, and **Errors**. Click the icons on the left to move between them, and click `<<` to collapse the panel. Each part is explained in the tabs below.
+
+<Tabs>
+<Tab title="Settings">
+
+Click the gear icon to open **Settings**.
+
+![Image settings](/images/image_component_settings.png)
+
+| Field | Description |
+| --- | --- |
+| **Image Name** | The name of the image file. |
+| **Output Format** | The file type of the image, for example **PNG**. |
+| **PPI** | The sharpness of the image (pixels per inch). Enter a value from 72 to 600. Use 144 for images shown on screens and 300 for images that will be printed. A higher value gives a sharper image but a bigger file. |
+
+</Tab>
+<Tab title="Variables">
+
+Click the `{ }` icon to open **Variables**. Use the **Search** box to find a variable quickly.
+
+![Image variables](/images/image_component_variables.png)
+
+**Placeholders** are replaced with the dynamic data sent in the `data` payload.
+
+1. Next to **Placeholders**, click **+**.
+2. Use the placeholder in your code with `data.at("key")`.
+
+```typst
+Hi #data.at("name")
+```
+
+To show a fallback value when no data is sent, add a default:
+
+```typst
+Hi #data.at("name", default: "there")
+```
+
+**System Variables** are values that Fyno already has. Expand the section to see them.
+
+</Tab>
+<Tab title="Assets">
+
+Click the image icon to open **Assets**. This is where you upload images, such as your logo or a product photo, to use inside your image.
+
+![Image assets](/images/image_component_assets.png)
+
+1. Click **Upload assets** or the upload icon next to **Assets**.
+2. Choose your image file.
+3. Use the image in your code with its file name:
+
+```typst
+#image("assets/logo.png")
+```
+
+</Tab>
+<Tab title="Outline">
+
+Click the outline icon to open **Outline**. It lists the main parts of your code, such as variables and text, with their line numbers. Use **Filter outline** to narrow the list.
+
+![Image outline](/images/image_component_outline.png)
+
+</Tab>
+<Tab title="Errors">
+
+Click the error icon to open **Errors**. If something in your code cannot be compiled, the problem is listed here. When everything is fine, you see **No errors on compilation**.
+
+![Image errors](/images/image_component_errors.png)
+
+</Tab>
+</Tabs>
+
+#### Preview
+
+The preview on the right shows the image as it will look. Use the zoom list to change the preview size, and click the fullscreen icon to open a bigger preview. Click **Download Image** to download the image.
+
+#### Save the Image component
+
+Click **Save** to create a test version of the component or **Go Live** to publish the live version. The component then appears on the **Components** page.
+
+</Tab>
+</Tabs>
+
+## Manage components
+
+Once a component is created, you can copy it to another workspace or send it for approval before it goes live.
+
+<Tabs>
+<Tab title="Copy to another workspace">
 
 Reusable components can also be copied to other workspaces that have the same owner as the current workspace.
 
-#### Before you copy
+##### Before you copy
 
 * **Independent Copying:** Components are copied independently of templates.
 * **Dependencies:** If a template depends on reusable components, make sure to copy the required components *before* copying the template itself.
 
-#### Steps to copy components to another workspace
+##### Steps
 
 <Steps>
   <Step>Open the source workspace.</Step>
@@ -369,13 +622,17 @@ Reusable components can also be copied to other workspaces that have the same ow
 
 The copied components will now be available in the selected destination workspaces.
 
-#### Component versioning
+##### Component versioning
 
 Component versioning follows the same behavior as template versioning:
 * **New Components:** If the component does not exist in the destination workspace, it is created as `v1` (Test).
 * **Existing Components:** If the component already exists, it is created as a new version (for example, `v2` (Test)) without affecting existing versions. Click **Go Live** when you are ready to make it live.
 
-### How to raise Approval requests
+</Tab>
+<Tab title="Approval requests">
 
 If Approval Request is turned on for Components, clicking **Go Live** sends an approval request instead of publishing right away. Choose from your designated approvers, who will review and approve the component changes.
 Read more in [Approval Request](./approval-request).
+
+</Tab>
+</Tabs>
