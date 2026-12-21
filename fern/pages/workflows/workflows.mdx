@@ -223,11 +223,76 @@ The top of the builder shows the workflow name and its version, along with the c
 | **Created / Updated** | Shows who last changed the workflow, which version, and how long ago. |
 | **History icon** | Opens the change logs. See [How to view change logs?](#how-to-view-change-logs) |
 | **Customize Token icon** | Opens **Update Workflow Token**. See [Access and Settings](#access-and-settings). |
+| **AI Summarisation icon** | Opens the **AI Summarisation** panel. See [AI Summarisation](#ai-summarisation). |
 | **Workflow URL icon** | Opens the **Workflow URL** window. See [Access and Settings](#access-and-settings). |
 | **GO LIVE** | Publishes the current **Test** version to **Live**. |
 | **SAVE** | Saves your changes to the **Test** version. |
 
 The bottom left of the canvas has tools to zoom in, zoom out, fit the whole flow on screen, go full screen and show a mini map.
+
+## AI Summarisation
+
+AI Summarisation explains a workflow in plain language, so you can understand what it does without tracing every node and connection on the canvas. It is useful when you open a workflow someone else built, review changes before going live, or explain a flow to a teammate.
+
+You can get two kinds of summary:
+
+- **Workflow Summary**: what the whole workflow does, from the trigger to the last step.
+- **Node Summary**: what a single step does and how it connects to the steps before and after it.
+
+<Note>
+AI Summarisation is in **Beta**. Always check the summary against the workflow before you rely on it.
+</Note>
+
+### Open AI Summarisation
+
+In the workflow builder, click the **AI Summarisation** icon in the header, next to the history icon.
+
+![](/images/workflow-ai-summarisation-icon.png)
+
+The **AI Summarisation** panel opens with the **Workflow Summary** and **Node Summary** options.
+
+![](/images/workflow-ai-summarisation-panel.png)
+
+### Summarise the whole workflow
+
+<Steps>
+  <Step title="Generate the summary">
+    Under **Workflow Summary**, click **Generate**.
+  </Step>
+  <Step title="Read the summary">
+    The **AI Workflow Summary** shows how the workflow starts and then lists each step in order. Names of notification events and APIs used in the workflow are highlighted.
+
+    Click **Show Less** to collapse a long summary.
+
+    ![](/images/workflow-ai-summary.png)
+  </Step>
+  <Step title="Rate or copy it (optional)">
+    Use the thumbs up or thumbs down icon to tell us whether the summary was helpful. Use the copy icon to copy the summary, for example to share it with your team.
+  </Step>
+</Steps>
+
+### Summarise a single node
+
+<Steps>
+  <Step title="Click a node">
+    With the panel open, click any node on the canvas.
+  </Step>
+  <Step title="Read the summary">
+    Under **Node Summary**, you see the node name, such as **Call an API**, and a short explanation of what the step does, what comes before it, and what happens next.
+
+    ![](/images/workflow-ai-node-summary.png)
+
+    Click another node to see its summary.
+
+    ![](/images/workflow-ai-node-summary-2.png)
+  </Step>
+</Steps>
+
+### Close AI Summarisation
+
+When you are done, click **Exit AI Summarisation Mode** to go back to the builder.
+
+![](/images/workflow-ai-summarisation-exit.png)
 
 ## Workflow Options Menu
 
