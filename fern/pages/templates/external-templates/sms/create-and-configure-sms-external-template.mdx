@@ -7,7 +7,7 @@ og:description: 'Learn how to create SMS templates, configure DLT integration se
 image: https://images.fyno.io/brand/fyno-doc-preview.png
 ---
 
-Create a DLT Template in Fyno and submit it for DLT approval. Creating one takes four steps:
+Create a DLT Template in Fyno and submit it for DLT approval. You can write the message yourself, or let Fyno AI write it for you from a short description. Creating a template takes four steps:
 
 1. [Create the template](#step-1-create-the-template)
 2. [Write the message](#step-2-write-the-message)
@@ -16,14 +16,14 @@ Create a DLT Template in Fyno and submit it for DLT approval. Creating one takes
 
 ## Step 1: Create the template
 
-Navigate to **Templates → DLT Templates**, then click **Create**. Fill in the dialog and click **Create Template**.
+Navigate to **Templates → DLT Templates**, then click **Create**. The **Create DLT Template** dialog opens.
 
-![](/images/smsext-v2-create-dialog.png)
+![](/images/smsext-v2-create_dialog.png)
 
 | Field | What to enter |
 | --- | --- |
 | **Template Name** | A unique name to identify the template in Fyno. |
-| **DLT Integration** | The DLT account to register the template in. |
+| **DLT Integration** | The DLT account to register the template in. DLT template creation in Fyno is available only for Vodafone Idea. |
 | **Category** | The SMS use case, as specified on the DLT platform. |
 | **Template Type** | The template type, as defined by the DLT provider. See the table below. |
 
@@ -35,14 +35,57 @@ Navigate to **Templates → DLT Templates**, then click **Create**. Fill in the 
 
 For use cases and DLT-compliant message formats for each type, see [Template Types](../template-type).
 
+Then choose how to write the message:
+
+- **Create With AI**: describe the message you need, and Fyno AI writes it for you. See [Create the message with Fyno AI](#create-the-message-with-fyno-ai).
+- **Create Manually**: opens the editor so you can write the message yourself. Go to [Step 2: Write the message](#step-2-write-the-message).
+
+### Create the message with Fyno AI
+
+<Steps>
+<Step title="Describe the message">
+
+Click **Create With AI**. In the **Write with Fyno AI** box, describe the SMS you need, then click **Generate**.
+
+![](/images/sms-write-with-fyno-ai.png)
+
+For a better result, mention:
+
+- What the message is for, for example an order confirmation or an OTP.
+- The details that change for each customer, such as customer name, order ID or delivery date. Fyno AI adds these as variables.
+- Anything that must be included, such as your brand name or a support number.
+- Whether the message is in English only (GSM-7) or uses regional languages (Unicode).
+
+For example: *Write a transactional order confirmation SMS with variables for customer name, order ID, and delivery date. Include brand name and support contact, GSM-7 only.*
+
+</Step>
+<Step title="Review the result">
+
+The editor opens with the message, its variables and sample values already filled in, and a success banner at the top.
+
+![](/images/sms-ai-feedback-banner.png)
+
+Use the thumbs up or thumbs down icon on the banner to tell us whether the message was helpful.
+
+Read the message carefully and change anything that isn't right. Then add the header, turn on Unicode if needed, and check the preview and credits before you send the template for approval.
+
+</Step>
+</Steps>
+
+<Warning>
+Fyno AI writes the message, but DLT approval still depends on its content. Check that the wording, variables and sample values are correct and follow DLT rules for the template type you chose.
+</Warning>
+
 ## Step 2: Write the message
 
 The editor has the template form on the left and a live SMS preview on the right. The fields are the same for every template type.
 
+If you used Fyno AI, the SMS content and sample values are already filled in. Add the header, then check each field below.
+
 <Steps>
 <Step title="Enter the header">
 
-Enter the sender header. It must match one of the DLT-registered headers in your DLT integration, for example `FYNOIO`.
+Enter the sender header, up to 6 characters. It must match one of the DLT-registered headers in your DLT integration, for example `FYNOIO`.
 
 </Step>
 <Step title="Write the SMS content">
@@ -104,6 +147,7 @@ The **Sample for Body Content** panel below the content box has one field for ea
 | Tt | Text | Order ID, name, date |
 | # | Numeric | Amount, quantity |
 | 🔗 | URL | Tracking link, callback link |
+| 📞 | Phone number | Support number |
 
 Templates with no variables, such as some Service Implicit messages, don't show this panel.
 
