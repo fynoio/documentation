@@ -163,6 +163,23 @@ Use this widget to:
 - Identify unexpected increases in SMS consumption.
 - Analyze provider-specific usage patterns.
 
+### Delivery percentages
+
+Select the expand icon on the **SMS Credits** card to open the [expanded view](#expanded-view-sms-credits). A percentage appears next to **Credits Delivered** and **Credits Sent But Not Delivered**, so you can see what share of the credits you sent were delivered and what share were not.
+
+Both percentages are calculated from **Credits Sent** and update with the filters applied to the view, such as the time range.
+
+```text
+Credits Delivered (%) = (Credits Delivered ÷ Credits Sent) × 100
+Credits Sent But Not Delivered (%) = (Credits Sent But Not Delivered ÷ Credits Sent) × 100
+```
+
+For example, if you sent 1,175 credits and 1,053 were delivered, **Credits Delivered** shows 89.62% and **Credits Sent But Not Delivered** shows 10.38% for the remaining 122 credits.
+
+<Note>
+When **Credits Sent** is 0, a dash (–) appears instead of a percentage, because nothing was sent.
+</Note>
+
 <Info>
 Monitor SMS credits proactively to prevent delivery failures caused by insufficient provider balances.
 </Info>
@@ -349,6 +366,7 @@ Message counts by category (Marketing, Authentication, and Utility) are availabl
 ### SMS
 
 The SMS card reports volume in credits rather than message count, since a single SMS may consume multiple credits depending on message length and encoding.
+![](/images/sms-credit-card.png)
 
 | Metric | Description |
 |--------|-------------|
@@ -363,12 +381,14 @@ Results are grouped by provider, and each row shows credit consumption for one i
 |--------|-------------|
 | **Integration** | The provider integration the messages were sent through. |
 | **Destination Country** | The country the messages were sent to. |
-| **Sent** | Total credits consumed by messages accepted by the provider. |
-| **Delivered** | Credits consumed by messages confirmed as delivered. |
-| **Sent but not delivered** | Credits consumed by messages with no delivery confirmation. These remain billable. |
+| **Credits Sent** | Total credits consumed by messages accepted by the provider. |
+| **Credits Delivered** | Credits consumed by messages confirmed as delivered, with their percentage of **Credits Sent**. |
+| **Credits Sent But Not Delivered** | Credits consumed by messages with no delivery confirmation, with their percentage of **Credits Sent**. These remain billable. |
+
+For how the percentages are calculated, see [SMS Credits Used](#sms-credits-used).
 
 <Tip title="Quick Tip" color="green">
-Sent equals Delivered plus Sent but not delivered for each row, and the rows add up to the totals shown on the card.
+**Credits Sent** equals **Credits Delivered** plus **Credits Sent But Not Delivered** for each row, and the rows add up to the totals shown on the card.
 </Tip>
 
 ### Email
