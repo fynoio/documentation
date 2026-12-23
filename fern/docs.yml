@@ -649,6 +649,8 @@ navigation:
             path: "pages/sdks/inapp/react-native.mdx"
           - page: "Flutter In-App SDK"
             path: "pages/sdks/inapp/flutter.mdx"
+          - page: "Kotlin In-App SDK"
+            path: "pages/sdks/inapp/kotlin-sdk.mdx"  
       - section: "Web Push"
         contents:
           - page: "Web Push SDK"
