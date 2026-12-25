@@ -45,6 +45,53 @@ Each row in the list represents a single DLT template and shows its current stat
 
 Use **Sync** to pull templates that already exist in your DLT account into Fyno, and **Create** to open the template creation dialog. The listing also supports search and filtering by Status, DLT Integration, and Type.
 
+## Search templates with AI
+
+If you do not remember the name of a template, you can search for it by what it says. Describe the message in your own words, and Fyno AI finds the templates that are closest to it. You can use this on both the **DLT Templates** and **Meta Templates** pages.
+
+### Search for a template
+
+<Steps>
+  <Step>In the left navigation, expand **Templates** and click **DLT Templates** or **Meta Templates**.</Step>
+  <Step>
+    Click the AI search icon next to the **Search** box in the **Name** column. A text box opens.
+
+    ![AI search icon](/images/ai-template-search-open.png)
+  </Step>
+  <Step>
+    Enter the content of the template, or describe what it is about. For example:
+
+    ```text
+    Tell the customer that their order has been shipped and share the tracking link
+    ```
+
+    ![AI search text box](/images/ai-template-search-box.png)
+  </Step>
+  <Step>Click **Search**. The button shows **Searching...** while Fyno AI looks for matching templates.</Step>
+</Steps>
+
+If something goes wrong during the search, an error message appears.
+
+### View the matching templates
+
+When matches are found, a pop-up shows how many there are, for example **3 similar DLT Templates found** or **3 similar Meta Templates found**. For each template, you can see:
+
+![Matching templates](/images/ai-template-search-results.png)
+
+| Detail | Description |
+| --- | --- |
+| **Template name** | The name of the template, with an icon that shows its status. For Meta Templates, click the open icon next to the name to open the template. |
+| **Match percentage** | How close the template is to your search, for example **90% match**. Hover over the info icon to see why Fyno AI thinks it is similar. |
+| **Preview** | How the message looks on a phone. |
+
+Use the left and right arrows to move between the templates. Click **X** to close the pop-up.
+
+### If no template is found
+
+If nothing matches, you see **No DLT template found** or **No Meta template found**. To create a new template from the same description, click **Create Template**.
+
+![No template found](/images/ai-template-search-no-match.png)
+
 ## Variables
 
 Variables are dynamic placeholders used within templates to insert personalized or context-specific information at runtime. Instead of hardcoding values, variables allow you to reuse the same template while populating it with different data for each user or transaction.
