@@ -211,6 +211,60 @@ Here is the full flow at a glance, from creating a workflow to taking it live.
   </Step>
 </Steps>
 
+## Create a Workflow with AI
+
+Instead of building the flow yourself, you can describe what you want in plain language and let Fyno AI build the workflow for you.
+
+<Steps>
+  <Step title="Choose Create With AI">
+    On the **Workflows** page, click **CREATE**. Enter a **Name**, add a group and a description if you need them, then click **Create With AI**. To build the workflow yourself, click **Create Manually** instead.
+
+    ![Create With AI button](/images/workflow-ai-create-dialog.png)
+  </Step>
+  <Step title="Select a trigger">
+    In **Select Trigger**, choose what should start your workflow:
+
+    - **Webhook**: an API call from another system.
+    - **Incoming**: a message that a user sends to your virtual number.
+    - **Event**: a notification event.
+
+    See [Triggers](#triggers) to decide which one fits.
+
+    ![Select Trigger options](/images/workflow-ai-trigger.png)
+  </Step>
+  <Step title="Describe your workflow">
+    Tell Fyno AI what should happen, in order. Mention the data the workflow receives, the notifications to send, any waiting time, and what to do if something fails. For example:
+
+    > When a Webhook arrives with order_id, customer_name, phone, and email, send a WhatsApp utility order-confirmation template. If WhatsApp fails or is undelivered after 5 minutes, send an email receipt.
+
+    You can also add a file in **Upload a PDF (optional)**. Then click **Create**.
+
+    ![Describe your workflow](/images/workflow-ai-prompt.png)
+  </Step>
+  <Step title="Answer any questions">
+    If Fyno AI is not sure which notification event to use, it asks you next to that step on the canvas. Select the right one from the dropdown and click **Done**.
+
+    In this example, Fyno AI first asks which WhatsApp order confirmation to send.
+
+    ![Question about the WhatsApp order confirmation](/images/workflow-ai-question-whatsapp.png)
+
+    It then asks which email receipt to send if the WhatsApp message is not delivered.
+
+    ![Question about the email receipt](/images/workflow-ai-question-email.png)
+  </Step>
+  <Step title="Review and save">
+    When the workflow is ready, you see **Your workflow is ready! Built just the way you described.** Check every step, especially the conditions and waiting times, and change anything that does not look right. Use the thumbs up or thumbs down icon to tell us how well Fyno AI did.
+
+    Click **SAVE** to save it to the **Test** version. When you have tested it, click **GO LIVE**.
+
+    ![Workflow created with Fyno AI](/images/workflow-ai-result.png)
+  </Step>
+</Steps>
+
+<Tip>
+To get a plain-language explanation of the finished workflow, use [AI Summarisation](#ai-summarisation).
+</Tip>
+
 ## The Workflow Builder
 
 The top of the builder shows the workflow name and its version, along with the controls you use most.
