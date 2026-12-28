@@ -68,7 +68,7 @@ Unlayer is a drag-and-drop email builder integrated into Fyno. Build your email 
 
 Use the HTML editor if you already have your HTML template code. Paste your code into the editor, or upload it as a `.zip` file using the upload icon in the toolbar.
 
-![](/images/emailcreate-v2-html-editor.png)
+![](/images/email-html-editor-with-ai.png)
 
 ### Upload an HTML template as a .zip file
 
@@ -92,6 +92,130 @@ The upload fails if:
 - The `.zip` file contains more than one HTML file.
 
 If any image or asset is missing, you see a warning message and are asked to re-upload a corrected `.zip` file with all the required assets.
+
+### Create HTML with AI
+
+If you don't have your HTML code ready, describe the email you want and let Fyno AI write the HTML for you.
+
+<Steps>
+<Step>
+
+In the HTML editor, click the Fyno AI icon next to **Run Test**, then click **Create HTML with AI**.
+
+![Create HTML with AI option](/images/email-ai-create-option.png)
+
+</Step>
+<Step>
+
+In **Tell us your requirement**, describe the email. Mention its purpose and tone, the placeholders you need, and any buttons or footer links. Then click **Create**. For example:
+
+```text wordWrap
+Create a clean, responsive HTML email template for a login token notification. Include a clear subject line, a brief greeting with dynamic recipient/token placeholders (e.g., {{name}} and {{token}}), concise body copy with proper spacing and no leading/trailing whitespace issues, a single primary CTA button, and a minimal footer with unsubscribe/support links. Keep the tone professional and easy to scan on both desktop and mobile.
+```
+
+![Create with Fyno AI](/images/email-ai-create-prompt.png)
+
+</Step>
+<Step>
+
+When the email is ready, you see **Your Email Template just came to life**. Review the email, then click **Accept** to keep it or **Discard** to remove it.
+
+![Accept or discard the new email](/images/email-ai-created.png)
+
+</Step>
+<Step>
+
+If you clicked **Accept**, click **Confirm** in the **Accept this Version** pop-up.
+
+![Accept this Version pop-up](/images/email-ai-accept-version.png)
+
+</Step>
+</Steps>
+
+<Warning>
+Accepting a new version replaces the HTML that was in the editor before. You can't undo this.
+</Warning>
+
+### Edit HTML with AI
+
+Once your editor has HTML code, you can ask Fyno AI to change it for you.
+
+<Steps>
+<Step>
+
+Click the Fyno AI icon, then click **Edit HTML with AI**.
+
+![Edit HTML with AI option](/images/email-ai-edit-option.png)
+
+</Step>
+<Step>
+
+Describe the changes you want, and mention anything that must stay the same. Then click **Edit**. For example:
+
+```text wordWrap
+Clean up whitespace and formatting across the HTML email template while preserving the 600px table layout, #1d4ed8 "Continue" CTA button, and all {{...}} variables ({{action_url}}, {{support_url}}, {{unsubscribe_url}}). Normalize inline styles, remove stray spaces inside tags/attributes, and keep the support and footer links intact.
+```
+
+![Edit with Fyno AI](/images/email-ai-edit-prompt.png)
+
+</Step>
+<Step>
+
+When the changes are ready, you see **Your Email Template has been updated!** Removed code is shown in red and new code in green. Review the changes, then click **Accept Changes** to keep them or **Discard Changes** to go back to your earlier code.
+
+![Review the changes](/images/email-ai-updated.png)
+
+</Step>
+<Step>
+
+If you clicked **Accept Changes**, click **Confirm** in the pop-up. This replaces your earlier code and can't be undone.
+
+![Accept Changes pop-up](/images/email-ai-accept-changes.png)
+
+</Step>
+</Steps>
+
+### Convert an image or PDF to HTML
+
+If you already have your email design as an image or a PDF, Fyno AI can turn it into HTML for you.
+
+<Steps>
+<Step>
+
+In the HTML editor, click the Fyno AI icon next to **Run Test**, then click **Convert Media to HTML**.
+
+![Convert Media to HTML option](/images/email-ai-convert-option.png)
+
+</Step>
+<Step>
+
+Drop your file in the box, or click **Select File** to choose it. You can use a PNG, JPG, JPEG, WebP or PDF file.
+
+![Upload an image or PDF](/images/email-ai-convert-upload.png)
+
+</Step>
+<Step>
+
+In **Any specific requirements? (Optional)**, add anything Fyno AI should know, such as the placeholders to use or the links for your buttons. To use a different file, click the bin icon next to the file name. Then click **Convert**.
+
+![Add requirements and convert](/images/email-ai-convert-details.png)
+
+</Step>
+<Step>
+
+When the email is ready, you see **Your image just transformed into an HTML email template!** Compare it with your original design, then click **Accept** to keep it or **Discard** to remove it.
+
+![Accept or discard the converted email](/images/email-ai-converted.png)
+
+</Step>
+<Step>
+
+If you clicked **Accept**, click **Confirm** in the **Accept this Version** pop-up. This replaces the HTML that was in the editor before and can't be undone.
+
+![Accept this Version pop-up](/images/email-ai-accept-version.png)
+
+</Step>
+</Steps>
 
 ## How to add dynamic content
 
