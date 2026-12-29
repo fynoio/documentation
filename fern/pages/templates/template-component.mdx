@@ -228,7 +228,12 @@ Every new Typst PDF opens with a small starter template:
 | `#set text(size: 10pt)` | Sets the default text size. |
 | `= Hello #data.at("name", default: "there")` | Adds a heading. It shows the value of `name`, or "there" if no value is sent. |
 
-##### Settings
+##### Left panel
+
+The left panel has six parts. Click the tabs below to see what each one does.
+
+<Tabs>
+<Tab title="Settings">
 
 Click the gear icon in the left panel to open **Settings**.
 
@@ -242,7 +247,8 @@ Click the gear icon in the left panel to open **Settings**.
 
 The page size and margins are set in your Typst code, not in **Settings**.
 
-##### Variables
+</Tab>
+<Tab title="Variables">
 
 Click the `{ }` icon in the left panel to open **Variables**. Use the **Search** box to find a variable quickly.
 
@@ -267,7 +273,8 @@ Hello #data.at("name", default: "there")
 
 ![System Variables](/images/left-panel-system-variables.png)
 
-##### Assets
+</Tab>
+<Tab title="Assets">
 
 Click the image icon in the left panel to open **Assets**. This is where you upload images such as your logo.
 
@@ -281,19 +288,22 @@ Click the image icon in the left panel to open **Assets**. This is where you upl
 #image("assets/logo.png")
 ```
 
-##### Outline
+</Tab>
+<Tab title="Outline">
 
 Click the outline icon in the left panel to open **Outline**. It lists the main parts of your code, such as variables and headings, with their line numbers. Use **Filter outline** to narrow the list.
 
 ![Outline](/images/left-panel-outline-pdf.png)
 
-##### Errors
+</Tab>
+<Tab title="Errors">
 
 Click the error icon in the left panel to open **Errors**. If something in your code cannot be compiled, the problem is listed here. Click **Fix with AI** to let Fyno AI correct the code for you. When everything is fine, you see **No errors on compilation**.
 
 ![Errors](/images/left-panel-errors.png)
 
-##### Sub-components
+</Tab>
+<Tab title="Sub-components">
 
 Click the Sub-components icon in the left panel to open **Sub-components**.
 
@@ -310,10 +320,6 @@ This panel shows only **PDF** sub-components. Image sub-components appear in the
 3. Add the Typst code for your sub-component and save it. It then appears in the list in this panel.
 
 ![Create a sub-component from the panel](/images/sub-components-panel-pdf.png)
-
-**Edit a sub-component**
-
-Click the name of the sub-component in this panel to open it. Change its code, then save it.
 
 **Use a sub-component in your code**
 
@@ -332,15 +338,18 @@ Click the three-dot (**⋮**) menu next to the sub-component and choose **Import
 Before you click **Include**, place your cursor in the code where you want the content to appear.
 </Tip>
 
-**View all sub-components**
+**Edit a sub-component**
 
-To see the full list of your sub-components, click **View all** in the **Sub-components** panel.
+Click the name of the sub-component in this panel to open it. Change its code, then save it.
 
-![View all link in the Sub-components panel](/images/sub-components-panel-view-all-pdf.png)
-
-The **Sub-components** page opens, where you can manage them all in one place. Click a name to open the sub-component, or click the three-dot (**⋮**) menu next to it for these options: **View Details**, **Copy to another workspace**, **Duplicate**, **Delete** and **Go Live**. If you create a sub-component on this page, choose **PDF** or **Image** as its **Type**, depending on where you want to use it. You can also open this page from the **Components** page, by clicking the **View typst sub-components** icon next to the search box.
+<Note>
+To see all your PDF and Image sub-components in one place, click **View all** in this panel, or click the **View typst sub-components** icon on the **Components** page. From there, you can also manage them. For example, click the three-dot (**⋮**) menu and choose **View Details** to see where a sub-component is used.
+</Note>
 
 ![List of all sub-components with the three-dot menu open](/images/sub-components-manage.png)
+
+</Tab>
+</Tabs>
 
 ##### Formatting toolbar
 
@@ -391,7 +400,7 @@ The example below uses **Create Typst with AI** to build the order invoice from 
 
     ![Accept this Version pop-up](/images/typst-ai-accept-version.png)
   </Step>
-  <Step>If your design has images, upload them in [Assets](#assets) with the same file names as in the code, so they appear in the preview.</Step>
+  <Step>If your design has images, upload them in **Assets** in the left panel with the same file names as in the code, so they appear in the preview.</Step>
 </Steps>
 
 **Edit Typst with AI** opens **Edit with Fyno AI**. Describe the changes you want to make and click **Edit PDF**.
@@ -673,10 +682,6 @@ This panel shows only **Image** sub-components. PDF sub-components appear in the
 
 ![Create a sub-component from the panel](/images/sub-components-panel.png)
 
-**Edit a sub-component**
-
-Click the name of the sub-component in this panel to open it. Change its code, then save it.
-
 **Use a sub-component in your code**
 
 Click the three-dot (**⋮**) menu next to the sub-component and choose **Import** or **Include**. Fyno adds the line of code for you.
@@ -694,13 +699,13 @@ Click the three-dot (**⋮**) menu next to the sub-component and choose **Import
 Before you click **Include**, place your cursor in the code where you want the content to appear.
 </Tip>
 
-**View all sub-components**
+**Edit a sub-component**
 
-To see the full list of your sub-components, click **View all** in the **Sub-components** panel.
+Click the name of the sub-component in this panel to open it. Change its code, then save it.
 
-![View all link in the Sub-components panel](/images/sub-components-panel-view-all.png)
-
-The **Sub-components** page opens, where you can manage them all in one place. Click a name to open the sub-component, or click the three-dot (**⋮**) menu next to it for these options: **View Details**, **Copy to another workspace**, **Duplicate**, **Delete** and **Go Live**. If you create a sub-component on this page, choose **PDF** or **Image** as its **Type**, depending on where you want to use it. You can also open this page from the **Components** page, by clicking the **View typst sub-components** icon next to the search box.
+<Note>
+To see all your PDF and Image sub-components in one place, click **View all** in this panel, or click the **View typst sub-components** icon on the **Components** page. From there, you can also manage them. For example, click the three-dot (**⋮**) menu and choose **View Details** to see where a sub-component is used.
+</Note>
 
 ![List of all sub-components with the three-dot menu open](/images/sub-components-manage.png)
 
