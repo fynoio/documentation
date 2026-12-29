@@ -189,21 +189,21 @@ In the Typst Editor, you write the Typst code on one side and see the PDF in a l
 
 The example below picks the Typst Editor, writes a simple order invoice, and saves it. The preview fills in as each line is added.
 
-![Create a PDF with the Typst Editor](/images/typst-create-pdf.gif)
+![Create a PDF with the Typst Editor](/images/typst-create-pdf-with-sub-components.gif)
 
 ##### Editor layout
 
 The editor has three parts:
 
-- **Left panel**: Settings, Variables, Assets, Outline, and Errors. Click `<<` to collapse it.
+- **Left panel**: Settings, Variables, Assets, Outline, Errors, and Sub-components. Click `<<` to collapse it.
 - **Code editor**: where you write your Typst code.
 - **Preview**: shows the PDF as it will look, and updates as you type.
 
-![Typst Editor layout](/images/typst-editor-layout.png)
+![Typst Editor layout](/images/typst-editor-with-sub-components.png)
 
-Click the icons on the left to move between the panels. The example below sets a password in **Settings**, then opens **Variables**, **Assets**, **Outline**, and **Errors**.
+Click the icons on the left to move between the panels. The example below sets a password in **Settings**, then opens **Variables**, **Assets**, **Outline**, **Errors**, and **Sub-components**.
 
-![Typst Editor left panel](/images/typst-left-panel.gif)
+![Typst Editor left panel](/images/typst-left-panel-with-sub-components.gif)
 
 ##### Starter code
 
@@ -228,11 +228,16 @@ Every new Typst PDF opens with a small starter template:
 | `#set text(size: 10pt)` | Sets the default text size. |
 | `= Hello #data.at("name", default: "there")` | Adds a heading. It shows the value of `name`, or "there" if no value is sent. |
 
-##### Settings
+##### Left panel
+
+The left panel has six parts. Click the tabs below to see what each one does.
+
+<Tabs>
+<Tab title="Settings">
 
 Click the gear icon in the left panel to open **Settings**.
 
-![Settings](/images/typst-settings.png)
+![Settings](/images/left-panel-settings-pdf.png)
 
 | Field | Description |
 | --- | --- |
@@ -242,13 +247,14 @@ Click the gear icon in the left panel to open **Settings**.
 
 The page size and margins are set in your Typst code, not in **Settings**.
 
-##### Variables
+</Tab>
+<Tab title="Variables">
 
 Click the `{ }` icon in the left panel to open **Variables**. Use the **Search** box to find a variable quickly.
 
 **Placeholders** are replaced with the dynamic data sent in the `data` payload.
 
-![Placeholders](/images/typst-placeholders.png)
+![Placeholders](/images/left-panel-placeholders.png)
 
 1. Next to **Placeholders**, click **+**, or expand the section and click **+ ADD**.
 2. Use the placeholder in your code with `data.at("key")`.
@@ -265,13 +271,14 @@ Hello #data.at("name", default: "there")
 
 **System Variables** are values that Fyno already has. They are grouped as **Digest**, **User Properties**, **Subscription**, and **Verify**. Expand a group to see the variables in it.
 
-![System Variables](/images/typst-system-variables.png)
+![System Variables](/images/left-panel-system-variables.png)
 
-##### Assets
+</Tab>
+<Tab title="Assets">
 
 Click the image icon in the left panel to open **Assets**. This is where you upload images such as your logo.
 
-![Assets](/images/typst-assets.png)
+![Assets](/images/left-panel-assets.png)
 
 1. Click **Upload assets** or the upload icon next to **Assets**.
 2. Choose your image file.
@@ -281,17 +288,68 @@ Click the image icon in the left panel to open **Assets**. This is where you upl
 #image("assets/logo.png")
 ```
 
-##### Outline
+</Tab>
+<Tab title="Outline">
 
 Click the outline icon in the left panel to open **Outline**. It lists the main parts of your code, such as variables and headings, with their line numbers. Use **Filter outline** to narrow the list.
 
-![Outline](/images/typst-outline.png)
+![Outline](/images/left-panel-outline-pdf.png)
 
-##### Errors
+</Tab>
+<Tab title="Errors">
 
 Click the error icon in the left panel to open **Errors**. If something in your code cannot be compiled, the problem is listed here. Click **Fix with AI** to let Fyno AI correct the code for you. When everything is fine, you see **No errors on compilation**.
 
-![Errors](/images/typst-errors.png)
+![Errors](/images/left-panel-errors.png)
+
+</Tab>
+<Tab title="Sub-components">
+
+Click the Sub-components icon in the left panel to open **Sub-components**.
+
+A sub-component is a small, reusable piece of Typst code, such as an invoice footer. You create it once and use it in as many PDF components as you need, so you do not have to write the same code again. You can create, edit and use sub-components from this panel, without leaving your component.
+
+<Note>
+This panel shows only **PDF** sub-components. Image sub-components appear in the same panel of an Image component.
+</Note>
+
+**Create a sub-component**
+
+1. Next to **Sub-components**, click **+**.
+2. In the **Create Sub-component** pop-up, enter a **Name**, for example `invoice-footer`, and click **Submit**.
+3. Add the Typst code for your sub-component and save it. It then appears in the list in this panel.
+
+![Create a sub-component from the panel](/images/sub-components-panel-pdf.png)
+
+**Use a sub-component in your code**
+
+Click the three-dot (**⋮**) menu next to the sub-component and choose **Import** or **Include**. Fyno adds the line of code for you.
+
+![Import option in the three-dot menu](/images/sub-components-import.png)
+
+![Include option in the three-dot menu](/images/sub-components-include.png)
+
+| Option | What it does | When to use it |
+| --- | --- | --- |
+| **Import** | Adds an `#import` line at the top of your code. Nothing new shows in the PDF until you use something from the sub-component in your code. | The sub-component defines functions or variables that you want to use, such as your brand colors or a function that draws a price table. |
+| **Include** | Places the full content of the sub-component where your cursor is, looking the same as it does on its own. | The sub-component is a finished block that you want to show as it is, such as a footer or a logo strip. |
+
+<Tip>
+Before you click **Include**, place your cursor in the code where you want the content to appear.
+</Tip>
+
+**Edit a sub-component**
+
+Click the name of the sub-component in this panel to open it. Change its code, then save it.
+
+<Note>
+To see all your PDF and Image sub-components in one place, click **View all** in this panel, or click the **View typst sub-components** icon on the **Components** page. From there, you can also manage them. For example, click the three-dot (**⋮**) menu and choose **View Details** to see where a sub-component is used.
+</Note>
+
+![List of all sub-components with the three-dot menu open](/images/sub-components-manage.png)
+
+</Tab>
+</Tabs>
 
 ##### Formatting toolbar
 
@@ -303,21 +361,44 @@ Click **Generate with AI** at the bottom of the code editor to let Fyno AI write
 
 ![Generate with AI button](/images/typst-generate-with-ai-button.png)
 
-Three options appear. Click the one you need.
+Four options appear. Click the one you need.
 
-![Generate with AI](/images/typst-generate-with-ai.png)
+![Generate with AI options](/images/typst-ai-options.png)
 
-**Create Typst with AI** opens **Create with Fyno AI**. Enter what you need in **Tell us your requirement** and click **Create**.
+**Create Typst with AI** opens **Create with Fyno AI**. In the input field, describe what you need, then click **Create**.
 
 ![Create with Fyno AI](/images/typst-create-with-ai.png)
 
 The example below uses **Create Typst with AI** to build the order invoice from a short description.
 
-![Create Typst with AI](/images/typst-generate-with-ai.gif)
+![Create Typst with AI](/images/typst-generate-with-ai-four-options.gif)
 
 **Convert HTML to Typst** lets you paste your HTML code and click **Convert**. Fyno AI turns it into Typst.
 
 ![Convert HTML to Typst](/images/typst-convert-html.png)
+
+**Convert Media to Typst** turns an image or a PDF of your design into Typst code.
+
+<Steps>
+  <Step>
+    Drop your file in the box, or click **Select File** to choose it. You can use a PNG, JPG, JPEG, WebP or PDF file.
+
+    ![Upload an image or PDF](/images/typst-ai-convert-upload.png)
+  </Step>
+  <Step>
+    Additionally, add anything Fyno AI should know, such as the placeholders to use. To use a different file, click the bin icon next to the file name. Then click **Convert**.
+
+    ![Add requirements and convert](/images/typst-ai-convert-details.png)
+  </Step>
+  <Step>
+    When the code is ready, a success banner appears. Compare the preview with your original design, then click **Accept** to keep the new code or **Discard** to remove it. Images in your design, such as a logo or icons, show as grey boxes for now.
+
+    Accepting the code replaces your earlier Typst code. You can't undo this.
+
+    ![Accept or discard the converted code](/images/typst-ai-converted.png)
+  </Step>
+  <Step>If your design has images, upload them in **Assets** in the left panel with the same file names as in the code, so they appear in the preview.</Step>
+</Steps>
 
 **Edit Typst with AI** opens **Edit with Fyno AI**. Describe the changes you want to make and click **Edit PDF**.
 
@@ -331,7 +412,7 @@ The preview on the right shows the number of pages and the PDF itself. Use the z
 
 Click the fullscreen icon to **Open the fullscreen preview in a new window**.
 
-![Open the fullscreen preview in a new window](/images/typst-preview-fullscreen.png)
+![Open the fullscreen preview in a new window](/images/typst-fullscreen-preview-icon.png)
 
 Click the download icon to **Save and Download PDF**.
 
@@ -489,7 +570,7 @@ After you click **Submit**, the Image editor opens. It works like the PDF Typst 
 
 The size of the image is set in your code with `#set page`. In the example below, the image is 600 by 315 points with no margin.
 
-![Image editor](/images/image_component_editor.png)
+![Image editor](/images/image-editor-with-sub-components.png)
 
 ```typst
 #let data = json("data.json")
@@ -511,14 +592,14 @@ The size of the image is set in your code with `#set page`. In the example below
 ]
 ```
 
-The left panel has five parts: **Settings**, **Variables**, **Assets**, **Outline**, and **Errors**. Click the icons on the left to move between them, and click `<<` to collapse the panel. Each part is explained in the tabs below.
+The left panel has six parts: **Settings**, **Variables**, **Assets**, **Outline**, **Errors**, and **Sub-components**. Click the icons on the left to move between them, and click `<<` to collapse the panel. Each part is explained in the tabs below.
 
 <Tabs>
 <Tab title="Settings">
 
 Click the gear icon to open **Settings**.
 
-![Image settings](/images/image_component_settings.png)
+![Image settings](/images/image-settings-with-sub-components.png)
 
 | Field | Description |
 | --- | --- |
@@ -531,7 +612,7 @@ Click the gear icon to open **Settings**.
 
 Click the `{ }` icon to open **Variables**. Use the **Search** box to find a variable quickly.
 
-![Image variables](/images/image_component_variables.png)
+![Image variables](/images/left-panel-variables.png)
 
 **Placeholders** are replaced with the dynamic data sent in the `data` payload.
 
@@ -555,7 +636,7 @@ Hi #data.at("name", default: "there")
 
 Click the image icon to open **Assets**. This is where you upload images, such as your logo or a product photo, to use inside your image.
 
-![Image assets](/images/image_component_assets.png)
+![Image assets](/images/left-panel-assets.png)
 
 1. Click **Upload assets** or the upload icon next to **Assets**.
 2. Choose your image file.
@@ -570,14 +651,60 @@ Click the image icon to open **Assets**. This is where you upload images, such a
 
 Click the outline icon to open **Outline**. It lists the main parts of your code, such as variables and text, with their line numbers. Use **Filter outline** to narrow the list.
 
-![Image outline](/images/image_component_outline.png)
+![Image outline](/images/left-panel-outline-image.png)
 
 </Tab>
 <Tab title="Errors">
 
 Click the error icon to open **Errors**. If something in your code cannot be compiled, the problem is listed here. When everything is fine, you see **No errors on compilation**.
 
-![Image errors](/images/image_component_errors.png)
+![Image errors](/images/left-panel-errors.png)
+
+</Tab>
+<Tab title="Sub-components">
+
+Click the Sub-components icon in the left panel to open **Sub-components**.
+
+A sub-component is a small, reusable piece of Typst code, such as a logo strip. You create it once and use it in as many Image components as you need, so you do not have to write the same code again. You can create, edit and use sub-components from this panel, without leaving your component.
+
+<Note>
+This panel shows only **Image** sub-components. PDF sub-components appear in the same panel of a PDF component.
+</Note>
+
+**Create a sub-component**
+
+1. Next to **Sub-components**, click **+**.
+2. In the **Create Sub-component** pop-up, enter a **Name**, for example `logo-strip`, and click **Submit**.
+3. Add the Typst code for your sub-component and save it. It then appears in the list in this panel.
+
+![Create a sub-component from the panel](/images/sub-components-panel.png)
+
+**Use a sub-component in your code**
+
+Click the three-dot (**⋮**) menu next to the sub-component and choose **Import** or **Include**. Fyno adds the line of code for you.
+
+![Import option in the three-dot menu](/images/sub-components-import.png)
+
+![Include option in the three-dot menu](/images/sub-components-include.png)
+
+| Option | What it does | When to use it |
+| --- | --- | --- |
+| **Import** | Adds an `#import` line at the top of your code. Nothing new shows in the image until you use something from the sub-component in your code. | The sub-component defines functions or variables that you want to use, such as your brand colors or a function that draws a price table. |
+| **Include** | Places the full content of the sub-component where your cursor is, looking the same as it does on its own. | The sub-component is a finished block that you want to show as it is, such as a footer or a logo strip. |
+
+<Tip>
+Before you click **Include**, place your cursor in the code where you want the content to appear.
+</Tip>
+
+**Edit a sub-component**
+
+Click the name of the sub-component in this panel to open it. Change its code, then save it.
+
+<Note>
+To see all your PDF and Image sub-components in one place, click **View all** in this panel, or click the **View typst sub-components** icon on the **Components** page. From there, you can also manage them. For example, click the three-dot (**⋮**) menu and choose **View Details** to see where a sub-component is used.
+</Note>
+
+![List of all sub-components with the three-dot menu open](/images/sub-components-manage.png)
 
 </Tab>
 </Tabs>
