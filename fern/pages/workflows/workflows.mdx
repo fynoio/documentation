@@ -173,7 +173,7 @@ What would have otherwise required more than a few lines of code to configure, i
 
 Here is the full flow at a glance, from creating a workflow to taking it live.
 
-![](/images/workflow-create.gif)
+![](/images/workflow-create-with-ai-option.gif)
 
 <Steps>
   <Step title="Open Workflows">
@@ -190,10 +190,72 @@ Here is the full flow at a glance, from creating a workflow to taking it live.
     - **Add To Group (Optional)**: puts the workflow in a group so it is easier to find later.
     - **Description (Optional)**: a short note on what the workflow is for.
 
-    Click **SUBMIT**.
+    Then click **Create With AI** or **Create Manually**. Follow the matching tab below.
 
-    ![](/images/workflow-create-modal.png)
+    ![Create With AI and Create Manually buttons](/images/workflow-create-dialog.png)
   </Step>
+</Steps>
+
+<Tabs>
+<Tab title="Create with AI">
+
+Describe what you want in plain language and let Fyno AI build the workflow for you.
+
+<Steps>
+  <Step title="Select a trigger">
+    In **Select Trigger**, choose what should start your workflow:
+
+    - **Webhook**: an API call from another system.
+    - **Incoming**: a message that a user sends to your virtual number.
+    - **Event**: a notification event.
+
+    See [Triggers](#triggers) to decide which one fits.
+
+    ![Select Trigger options](/images/workflow-ai-trigger.png)
+  </Step>
+  <Step title="Describe your workflow">
+    Tell Fyno AI what should happen, in order. Mention the data the workflow receives, the notifications to send, any waiting time, and what to do if something fails. For example:
+
+    > When a Webhook arrives with order_id, customer_name, phone, and email, send a WhatsApp utility order-confirmation template. If WhatsApp fails or is undelivered after 5 minutes, send an email receipt.
+
+    Alternatively, if you already have a document with your requirements, such as a business requirements document (BRD), upload it in **Upload a PDF (optional)** instead of typing them out.
+
+    Then click **Create**.
+
+    ![Describe your workflow](/images/workflow-ai-prompt.png)
+  </Step>
+  <Step title="Answer any questions">
+    If Fyno AI is not sure which notification event to use, it asks you next to that step on the canvas. Select the right one from the dropdown and click **Done**.
+
+    In this example, Fyno AI first asks which WhatsApp order confirmation to send.
+
+    ![Question about the WhatsApp order confirmation](/images/workflow-ai-question-whatsapp.png)
+
+    It then asks which email receipt to send if the WhatsApp message is not delivered.
+
+    ![Question about the email receipt](/images/workflow-ai-question-email.png)
+  </Step>
+  <Step title="Review and save">
+    When the workflow is ready, check every step, especially the conditions and waiting times. Use the thumbs up or thumbs down icon to tell us how well Fyno AI did.
+
+    ![Workflow created with Fyno AI, with the Fyno AI icon highlighted](/images/workflow-ai-review-and-edit.png)
+
+    If you want to change something, you can edit it on the canvas or ask Fyno AI to do it. Click the Fyno AI icon in the header, choose the edit option, and describe the change. For example:
+
+    > Change the waiting time from 5 minutes to 10 minutes.
+
+    Click **SAVE** to save it to the **Test** version. When you have tested it, click **GO LIVE**.
+  </Step>
+</Steps>
+
+<Tip>
+To get a plain-language explanation of the finished workflow, use [AI Summarisation](#ai-summarisation).
+</Tip>
+
+</Tab>
+<Tab title="Create manually">
+
+<Steps>
   <Step title="Pick a trigger">
     The workflow builder opens with all the trigger types around the centre. Click the one that should start your workflow. See [Triggers](#triggers) to decide which one fits.
 
@@ -211,59 +273,8 @@ Here is the full flow at a glance, from creating a workflow to taking it live.
   </Step>
 </Steps>
 
-## Create a Workflow with AI
-
-Instead of building the flow yourself, you can describe what you want in plain language and let Fyno AI build the workflow for you.
-
-<Steps>
-  <Step title="Choose Create With AI">
-    On the **Workflows** page, click **CREATE**. Enter a **Name**, add a group and a description if you need them, then click **Create With AI**. To build the workflow yourself, click **Create Manually** instead.
-
-    ![Create With AI button](/images/workflow-ai-create-dialog.png)
-  </Step>
-  <Step title="Select a trigger">
-    In **Select Trigger**, choose what should start your workflow:
-
-    - **Webhook**: an API call from another system.
-    - **Incoming**: a message that a user sends to your virtual number.
-    - **Event**: a notification event.
-
-    See [Triggers](#triggers) to decide which one fits.
-
-    ![Select Trigger options](/images/workflow-ai-trigger.png)
-  </Step>
-  <Step title="Describe your workflow">
-    Tell Fyno AI what should happen, in order. Mention the data the workflow receives, the notifications to send, any waiting time, and what to do if something fails. For example:
-
-    > When a Webhook arrives with order_id, customer_name, phone, and email, send a WhatsApp utility order-confirmation template. If WhatsApp fails or is undelivered after 5 minutes, send an email receipt.
-
-    You can also add a file in **Upload a PDF (optional)**. Then click **Create**.
-
-    ![Describe your workflow](/images/workflow-ai-prompt.png)
-  </Step>
-  <Step title="Answer any questions">
-    If Fyno AI is not sure which notification event to use, it asks you next to that step on the canvas. Select the right one from the dropdown and click **Done**.
-
-    In this example, Fyno AI first asks which WhatsApp order confirmation to send.
-
-    ![Question about the WhatsApp order confirmation](/images/workflow-ai-question-whatsapp.png)
-
-    It then asks which email receipt to send if the WhatsApp message is not delivered.
-
-    ![Question about the email receipt](/images/workflow-ai-question-email.png)
-  </Step>
-  <Step title="Review and save">
-    When the workflow is ready, you see **Your workflow is ready! Built just the way you described.** Check every step, especially the conditions and waiting times, and change anything that does not look right. Use the thumbs up or thumbs down icon to tell us how well Fyno AI did.
-
-    Click **SAVE** to save it to the **Test** version. When you have tested it, click **GO LIVE**.
-
-    ![Workflow created with Fyno AI](/images/workflow-ai-result.png)
-  </Step>
-</Steps>
-
-<Tip>
-To get a plain-language explanation of the finished workflow, use [AI Summarisation](#ai-summarisation).
-</Tip>
+</Tab>
+</Tabs>
 
 ## The Workflow Builder
 
@@ -277,7 +288,7 @@ The top of the builder shows the workflow name and its version, along with the c
 | **Created / Updated** | Shows who last changed the workflow, which version, and how long ago. |
 | **History icon** | Opens the change logs. See [How to view change logs?](#how-to-view-change-logs) |
 | **Customize Token icon** | Opens **Update Workflow Token**. See [Access and Settings](#access-and-settings). |
-| **AI Summarisation icon** | Opens the **AI Summarisation** panel. See [AI Summarisation](#ai-summarisation). |
+| **Fyno AI icon** | Gives you two options: summarise the workflow, or edit it with AI. See [AI Summarisation](#ai-summarisation) and [Create a Workflow](#create-a-workflow). |
 | **Workflow URL icon** | Opens the **Workflow URL** window. See [Access and Settings](#access-and-settings). |
 | **GO LIVE** | Publishes the current **Test** version to **Live**. |
 | **SAVE** | Saves your changes to the **Test** version. |
@@ -299,9 +310,9 @@ AI Summarisation is in **Beta**. Always check the summary against the workflow b
 
 ### Open AI Summarisation
 
-In the workflow builder, click the **AI Summarisation** icon in the header, next to the history icon.
+In the workflow builder, click the Fyno AI icon in the header, next to **GO LIVE**. Two options appear, one to summarise the workflow and one to edit it. Choose the summarise option.
 
-![](/images/AI-Summarisation-icon.png)
+![Fyno AI icon in the workflow builder](/images/workflow-ai-icon.png)
 
 The **AI Summarisation** panel opens with the **Workflow Summary** and **Node Summary** options.
 
